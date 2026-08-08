@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaTech — Innovating Tomorrow's Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0f;
+            color: #f0f0f5;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        img {
+            max-width: 100%;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #12121a; }
+        ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3a3a5a; }
+
+        /* ===== ANIMATED BACKGROUND PARTICLES ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.2rem 2rem;
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.92);
+            border-bottom-color: rgba(255,255,255,0.08);
+            padding: 0.85rem 2rem;
+        }
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo i {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-logo span {
+            background: linear-gradient(135deg, #f0f0f5, #b0b0c8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #a0a0b8;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7c3aed, #3b82f6);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: #f0f0f5; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 24px rgba(124, 58, 237, 0.4);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: #f0f0f5;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+        }
+        .section-tag {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+        .section-title .gradient {
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-sub {
+            font-size: 1.1rem;
+            color: #8888a0;
+            max-width: 560px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 6rem;
+        }
+        .hero-content {
+            max-width: 840px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: rgba(124, 58, 237, 0.12);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+            margin-bottom: 1.5rem;
+        }
+        .hero-badge i { font-size: 0.7rem; }
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            margin-bottom: 1.2rem;
+        }
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, #7c3aed, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #8888a0;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+        .hero-btns {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            padding: 0.9rem 2.2rem;
+            border-radius: 100px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            color: #fff;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.35);
+        }
+        .btn-secondary {
+            padding: 0.9rem 2.2rem;
+            border-radius: 100px;
+            border: 1px solid rgba(255,255,255,0.12);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: #f0f0f5;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover {
+            border-color: rgba(124, 58, 237, 0.5);
+            background: rgba(124, 58, 237, 0.08);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3.5rem;
+            flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: #666680;
+            margin-top: 4px;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            background: linear-gradient(180deg, #0a0a0f, #0d0d1a);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+        .feature-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(124, 58, 237, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+        }
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            background: rgba(124, 58, 237, 0.12);
+            color: #a78bfa;
+        }
+        .feature-icon.blue { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
+        .feature-icon.cyan { background: rgba(6, 182, 212, 0.12); color: #22d3ee; }
+        .feature-icon.green { background: rgba(34, 197, 94, 0.12); color: #4ade80; }
+        .feature-icon.pink { background: rgba(236, 72, 153, 0.12); color: #f472b6; }
+        .feature-icon.yellow { background: rgba(234, 179, 8, 0.12); color: #facc15; }
+        .feature-icon.purple { background: rgba(139, 92, 246, 0.12); color: #a78bfa; }
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+        .feature-card p {
+            color: #8888a0;
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        /* ===== ABOUT / SHOWCASE ===== */
+        .about {
+            background: #0d0d1a;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        .about-text p {
+            color: #8888a0;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        .about-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .about-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #c0c0d0;
+        }
+        .about-list li i {
+            color: #4ade80;
+            font-size: 0.9rem;
+        }
+        .about-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .about-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .about-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(124, 58, 237, 0.2);
+            transform: translateY(-2px);
+        }
+        .about-card .num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .about-card p {
+            color: #8888a0;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: linear-gradient(180deg, #0d0d1a, #0a0a0f);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            border-color: rgba(124, 58, 237, 0.2);
+            transform: translateY(-3px);
+        }
+        .testimonial-stars {
+            color: #facc15;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .testimonial-card blockquote {
+            color: #c0c0d0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .testimonial-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .testimonial-info span {
+            font-size: 0.8rem;
+            color: #666680;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: #0d0d1a;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        .contact-info-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: #b0b0c8;
+        }
+        .contact-info-list li i {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(124, 58, 237, 0.1);
+            color: #a78bfa;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.9rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
+            color: #f0f0f5;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: rgba(124, 58, 237, 0.4);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #555570;
+        }
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 3rem 2rem 2rem;
+            background: #08080c;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+        .footer-brand p {
+            color: #666680;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            max-width: 300px;
+            line-height: 1.7;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .footer-socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666680;
+            transition: all 0.3s ease;
+        }
+        .footer-socials a:hover {
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+            border-color: rgba(124, 58, 237, 0.3);
+        }
+        .footer-col h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8888a0;
+            margin-bottom: 1rem;
+        }
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .footer-col ul a {
+            color: #555570;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .footer-col ul a:hover { color: #a78bfa; }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            text-align: center;
+            color: #444460;
+            font-size: 0.85rem;
+        }
+
+        /* ===== CHATBOT WIDGET ===== */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            color: #fff;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chatbot-toggle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.55);
+        }
+        .chatbot-toggle .close-icon {
+            display: none;
+        }
+        .chatbot-toggle.open .chat-icon { display: none; }
+        .chatbot-toggle.open .close-icon { display: block; }
+
+        .chatbot-panel {
+            position: fixed;
+            bottom: 96px;
+            right: 24px;
+            z-index: 999;
+            width: 380px;
+            max-height: 580px;
+            height: 70vh;
+            background: rgba(18, 18, 26, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+        .chatbot-panel.open {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .chatbot-header {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(124, 58, 237, 0.06);
+        }
+        .chatbot-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chatbot-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #fff;
+        }
+        .chatbot-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+        .chatbot-header p {
+            font-size: 0.75rem;
+            color: #4ade80;
+            font-weight: 500;
+        }
+        .chatbot-header-close {
+            background: none;
+            border: none;
+            color: #666680;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .chatbot-header-close:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .chatbot-messages::-webkit-scrollbar { width: 4px; }
+        .chatbot-messages::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 10px; }
+
+        .message {
+            max-width: 85%;
+            padding: 0.75rem 1rem;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            animation: msgIn 0.3s ease;
+        }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .message.bot {
+            align-self: flex-start;
+            background: rgba(255,255,255,0.06);
+            border-bottom-left-radius: 4px;
+            color: #d0d0e0;
+        }
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            border-bottom-right-radius: 4px;
+            color: #fff;
+        }
+        .message.bot .typing-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+        .message.bot .typing-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #8888a0;
+            animation: dotPulse 1.4s infinite;
+        }
+        .message.bot .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .message.bot .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes dotPulse {
+            0%, 60%, 100% { opacity: 0.3; transform: scale(0.8); }
+            30% { opacity: 1; transform: scale(1); }
+        }
+
+        .chatbot-input {
+            padding: 1rem 1.2rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            gap: 0.6rem;
+            background: rgba(0,0,0,0.2);
+        }
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
+            color: #f0f0f5;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .chatbot-input input:focus {
+            border-color: rgba(124, 58, 237, 0.4);
+        }
+        .chatbot-input input::placeholder { color: #555570; }
+        .chatbot-input button {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chatbot-input button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+        }
+        .chatbot-input button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(16px);
+                padding: 1.5rem 2rem;
+                gap: 1.2rem;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+            .hero h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2rem; }
+            .about-grid,
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .chatbot-panel { width: calc(100% - 32px); right: 16px; bottom: 88px; max-height: 65vh; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-stats { gap: 1.5rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PARTICLES BACKGROUND ===== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">
+            <i class="fas fa-atom"></i>
+            <span>NovaTech</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="nav-cta" onclick="openChatbot()">Get Started</button></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-circle" style="color:#4ade80;font-size:0.5rem;"></i>
+                Now available — NovaTech AI Platform v3.0
+            </div>
+            <h1>
+                Building the Future,<br />
+                <span class="gradient">One Innovation at a Time</span>
+            </h1>
+            <p>
+                We empower businesses with cutting-edge AI solutions,
+                intuitive software, and data-driven strategies
+                to accelerate growth and transform industries.
+            </p>
+            <div class="hero-btns">
+                <button class="btn-primary" onclick="openChatbot()">
+                    <i class="fas fa-comment-dots"></i> Talk to Nova AI
+                </button>
+                <a href="#features" class="btn-secondary">
+                    Explore Solutions <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">10K+</div>
+                    <div class="hero-stat-label">Clients Worldwide</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">99.9%</div>
+                    <div class="hero-stat-label">Uptime Guarantee</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">24/7</div>
+                    <div class="hero-stat-label">AI Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features" id="features">
+        <div class="container">
+            <span class="section-tag">What We Do</span>
+            <h2 class="section-title">
+                <span class="gradient">Powerful Solutions</span><br />
+                for Modern Enterprises
+            </h2>
+            <p class="section-sub">
+                From intelligent automation to real-time analytics — our platform
+                gives you everything you need to stay ahead.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI-Powered Automation</h3>
+                    <p>Automate repetitive workflows with intelligent agents that learn, adapt, and scale with your business.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon blue"><i class="fas fa-chart-line"></i></div>
+                    <h3>Real-Time Analytics</h3>
+                    <p>Get instant insights with dashboards that track your KPIs, customer behavior, and market trends in real time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon cyan"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>Deploy globally in seconds with our secure, high-availability cloud platform designed for scale.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon green"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-grade encryption, SOC 2 compliance, and zero-trust architecture to protect your data.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon pink"><i class="fas fa-robot"></i></div>
+                    <h3>Smart Chatbots</h3>
+                    <p>Deploy conversational AI agents that provide 24/7 customer support and drive engagement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon yellow"><i class="fas fa-code-branch"></i></div>
+                    <h3>API Ecosystem</h3>
+                    <p>Integrate with 500+ tools and services through our robust, developer-friendly API platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <span class="section-tag">About Us</span>
+            <h2 class="section-title">
+                We Are <span class="gradient">NovaTech</span>
+            </h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        Founded in 2020, NovaTech has grown from a small team of passionate
+                        engineers into a global technology partner serving over 10,000 businesses
+                        across 40+ countries. We believe that technology should be powerful yet
+                        approachable, sophisticated yet intuitive.
+                    </p>
+                    <p>
+                        Our mission is to democratize access to cutting-edge AI and cloud
+                        infrastructure — giving every organization, regardless of size, the
+                        tools they need to compete and thrive in the digital age.
+                    </p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle"></i> 500+ team members across 6 global offices</li>
+                        <li><i class="fas fa-check-circle"></i> $120M+ in funding from top-tier VCs</li>
+                        <li><i class="fas fa-check-circle"></i> Used by Fortune 500 companies and startups alike</li>
+                        <li><i class="fas fa-check-circle"></i> Carbon-neutral operations since 2023</li>
+                    </ul>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card">
+                        <div class="num">40+</div>
+                        <p>Countries Served</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="num">500+</div>
+                        <p>Team Members</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="num">120M+</div>
+                        <p>Funding Raised</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="num">98%</div>
+                        <p>Client Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <span class="section-tag">Testimonials</span>
+            <h2 class="section-title">
+                Trusted by <span class="gradient">Industry Leaders</span>
+            </h2>
+            <p class="section-sub">
+                Hear what our clients have to say about working with NovaTech.
+            </p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "NovaTech's AI automation platform reduced our operational costs by 40%
+                        in the first quarter alone. The chatbot integration was seamless."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SK</div>
+                        <div class="testimonial-info">
+                            <h4>Sarah Kim</h4>
+                            <span>CTO, CloudSphere Inc.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "The real-time analytics dashboard transformed how we make decisions.
+                        We can now spot trends and act on them in minutes, not weeks."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div class="testimonial-info">
+                            <h4>Marcus Rivera</h4>
+                            <span>CEO, DataForge</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Their enterprise security gave us the confidence to migrate our entire
+                        infrastructure to the cloud. Zero regrets. Absolutely world-class."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">EL</div>
+                        <div class="testimonial-info">
+                            <h4>Elena Liu</h4>
+                            <span>VP Engineering, FinCore</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <span class="section-tag">Get In Touch</span>
+            <h2 class="section-title">
+                Let's <span class="gradient">Build Together</span>
+            </h2>
+            <p class="section-sub">
+                Have a project in mind? We'd love to hear from you.
+                Reach out and our team will get back to you within 24 hours.
+            </p>
+            <div class="contact-grid">
+                <ul class="contact-info-list">
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        hello@novatech.io
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        +1 (800) 555-NOVA
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        451 Innovation Drive, San Francisco, CA 94107
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        Mon – Fri: 9 AM – 6 PM PST
+                    </li>
+                </ul>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks for reaching out! Our team will contact you shortly.');">
+                    <input type="text" name="name" placeholder="Your Name" required />
+                    <input type="email" name="email" placeholder="Your Email" required />
+                    <input type="text" name="subject" placeholder="Subject" />
+                    <textarea name="message" placeholder="Tell us about your project..." required></textarea>
+                    <button class="btn-primary" type="submit" style="align-self:flex-start;">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="margin-bottom:0.5rem;">
+                    <i class="fas fa-atom"></i>
+                    <span>NovaTech</span>
+                </div>
+                <p>Innovating tomorrow's solutions, today. We build the technology that powers the world's most ambitious companies.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="#">AI Platform</a></li>
+                    <li><a href="#">Analytics</a></li>
+                    <li><a href="#">Cloud</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press Kit</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Status</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 NovaTech. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ===== CHATBOT TOGGLE BUTTON ===== -->
+    <button class="chatbot-toggle" id="chatbotToggle" aria-label="Toggle chatbot">
+        <i class="fas fa-comment-dots chat-icon"></i>
+        <i class="fas fa-times close-icon"></i>
+    </button>
+
+    <!-- ===== CHATBOT PANEL ===== -->
+    <div class="chatbot-panel" id="chatbotPanel">
+        <div class="chatbot-header">
+            <div class="chatbot-header-left">
+                <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+                <div>
+                    <h3>Nova AI Assistant</h3>
+                    <p><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px;"></i> Online</p>
+                </div>
+            </div>
+            <button class="chatbot-header-close" id="chatbotClose" aria-label="Close chatbot">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">
+                Hi there! 👋 I'm Nova, your AI assistant. Ask me anything about our products, services, or how we can help your business grow!
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ask Nova anything..." />
+            <button id="chatbotSend" aria-label="Send message">
+                <i class="fas fa-arrow-up"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===== PARTICLES =====
+        (function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H;
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particleCount = 120;
+            const particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    r: Math.random() * 1.8 + 0.5,
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                for (let p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = W;
+                    if (p.x > W) p.x = 0;
+                    if (p.y < 0) p.y = H;
+                    if (p.y > H) p.y = 0;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(124, 58, 237, 0.3)';
+                    ctx.fill();
+                }
+                // draw lines
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(124, 58, 237, ${0.08 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        // close on click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // ===== CHATBOT TOGGLE (from outside) =====
+        function openChatbot() {
+            document.getElementById('chatbotToggle').classList.add('open');
+            document.getElementById('chatbotPanel').classList.add('open');
+            document.getElementById('chatbotInput').focus();
+        }
+
+        // ===== CHATBOT LOGIC =====
+        const toggle = document.getElementById('chatbotToggle');
+        const panel = document.getElementById('chatbotPanel');
+        const closeBtn = document.getElementById('chatbotClose');
+        const messagesEl = document.getElementById('chatbotMessages');
+        const inputEl = document.getElementById('chatbotInput');
+        const sendBtn = document.getElementById('chatbotSend');
+
+        const GEMINI_API_KEY = 'AQ.Ab8RN6I50DW92ZRknGuhoB_y_uyTCzgHwI9n5YwJsf0hldEgXQ';
+        const GEMINI_MODELS = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-flash-8b'];
+
+        const SYSTEM_PROMPT = `You are Nova, a friendly and professional AI customer service assistant for NovaTech, 
+a cutting-edge technology company that provides AI-powered automation, cloud infrastructure, 
+real-time analytics, enterprise security, and smart chatbot solutions. 
+You help potential and existing customers with questions about NovaTech's products, services, 
+pricing, and general inquiries. Be helpful, concise, and enthusiastic. 
+If asked something outside your scope, politely redirect to relevant NovaTech topics. 
+Keep responses under 3 paragraphs.`;
+
+        // ===== LOCAL FALLBACK KNOWLEDGE BASE =====
+        const NOVATECH_INFO = {
+            name: 'NovaTech',
+            founded: 2020,
+            headquarters: '451 Innovation Drive, San Francisco, CA 94107',
+            team: '500+ team members across 6 global offices',
+            clients: '10,000+ businesses across 40+ countries',
+            funding: '$120M+ in funding from top-tier VCs',
+            satisfaction: '98% client satisfaction rate',
+            uptime: '99.9% uptime guarantee',
+            carbon: 'Carbon-neutral operations since 2023',
+            products: [
+                'AI-Powered Automation — automate repetitive workflows with intelligent agents',
+                'Real-Time Analytics — dashboards tracking KPIs, customer behavior, and market trends',
+                'Cloud Infrastructure — secure, high-availability global deployment',
+                'Enterprise Security — bank-grade encryption, SOC 2 compliance, zero-trust architecture',
+                'Smart Chatbots — 24/7 conversational AI agents for customer support',
+                'API Ecosystem — integrate with 500+ tools and services',
+            ],
+            pricing: 'We offer flexible pricing plans tailored to your business size. Contact our sales team at hello@novatech.io for a custom quote.',
+            support: '24/7 AI support via our Nova chatbot. Enterprise customers also get dedicated account managers and priority phone support.',
+            phone: '+1 (800) 555-NOVA',
+            email: 'hello@novatech.io',
+            hours: 'Mon – Fri: 9 AM – 6 PM PST',
+        };
+
+        function getFallbackResponse(userText) {
+            const t = userText.toLowerCase();
+
+            // Greetings
+            if (/\b(hi|hello|hey|howdy|good morning|good afternoon|good evening)\b/.test(t)) {
+                return 'Hi there! \u{1F44B} I\'m Nova, your AI assistant at NovaTech. How can I help you today? I can answer questions about our AI platform, cloud infrastructure, analytics, security solutions, and more!';
+            }
+
+            // How are you
+            if (/\bhow are you|how\'s it going|how do you do\b/.test(t)) {
+                return 'I\'m doing great, thanks for asking! \u{1F60A} I\'m here and ready to help you learn all about NovaTech\'s products and services. What would you like to know?';
+            }
+
+            // Thanks
+            if (/\b(thanks|thank you|appreciate it|thx)\b/.test(t)) {
+                return 'You\'re very welcome! \u{1F44D} If you have any more questions about NovaTech or our solutions, don\'t hesitate to ask. I\'m here 24/7!';
+            }
+
+            // Company info
+            if (/\b(about|who are you|tell me about|company|what is novatech)\b/.test(t) && !/\b(product|service|feature|pricing|price|cost)\b/.test(t)) {
+                return `NovaTech was founded in 2020 and has grown into a global technology partner serving ${NOVATECH_INFO.clients}. We have ${NOVATECH_INFO.team} and are backed by ${NOVATECH_INFO.funding}. Our mission is to democratize access to cutting-edge AI and cloud infrastructure — giving every organization the tools they need to compete in the digital age. We\'re also proud to be ${NOVATECH_INFO.carbon}.`;
+            }
+
+            // Products / features / services
+            if (/\b(product|service|feature|what do you do|solutions|offer|capabilit)/.test(t)) {
+                return `NovaTech offers six core solutions:\n\n${NOVATECH_INFO.products.map((p, i) => (i + 1) + '. ' + p).join('\n')}\n\nWhich one would you like to learn more about?`;
+            }
+
+            // Specific products
+            if (/\b(ai|artificial intelligence|automation|automate)\b/.test(t) && !/\b(analytics|cloud|security|chatbot|api)\b/.test(t)) {
+                return 'Our AI-Powered Automation platform uses intelligent agents that learn, adapt, and scale with your business. It automates repetitive workflows, reduces operational costs, and frees your team to focus on high-impact work. Many of our clients see a 40%+ reduction in operational costs within the first quarter!';
+            }
+            if (/\b(analytics|dashboard|kpi|trend|insight|data)\b/.test(t) && !/\b(ai|automation|cloud|security|chatbot|api)\b/.test(t)) {
+                return 'Our Real-Time Analytics platform gives you instant insights with customizable dashboards that track KPIs, customer behavior, and market trends. You can spot trends and act on them in minutes rather than weeks. It seamlessly integrates with your existing data sources.';
+            }
+            if (/\b(cloud|infrastructure|deploy|hosting|scale|server)\b/.test(t) && !/\b(ai|analytics|security|chatbot|api)\b/.test(t)) {
+                return 'NovaTech\'s Cloud Infrastructure platform lets you deploy globally in seconds. It\'s built for high availability with 99.9% uptime guarantee, automatic scaling, and enterprise-grade security. Whether you\'re a startup or a Fortune 500 company, our cloud platform grows with you.';
+            }
+            if (/\b(security|secure|encryption|compliance|protect|soc|zero.trust)\b/.test(t) && !/\b(ai|analytics|cloud|chatbot|api)\b/.test(t)) {
+                return 'Our Enterprise Security suite includes bank-grade encryption, SOC 2 compliance, and a zero-trust architecture. We protect your data with the highest industry standards, giving you peace of mind to focus on what matters most — growing your business.';
+            }
+            if (/\b(chatbot|chat|conversation|support|nova|assistant|agent)\b/.test(t) && !/\b(ai|analytics|cloud|security|api)\b/.test(t)) {
+                return 'Our Smart Chatbot solutions let you deploy conversational AI agents that provide 24/7 customer support. They\'re easy to integrate, highly customizable, and can handle everything from FAQ to complex troubleshooting. In fact, you\'re talking to one right now! \u{1F60A}';
+            }
+            if (/\b(api|integration|connect|sdk|developer|ecosystem)\b/.test(t)) {
+                return 'Our API Ecosystem allows you to integrate with 500+ tools and services. We provide comprehensive documentation, SDKs in multiple languages, and developer-friendly endpoints. Our RESTful APIs are designed for reliability and ease of use.';
+            }
+
+            // Pricing
+            if (/\b(pricing|price|cost|plan|subscription|how much|fee|budget)\b/.test(t)) {
+                return NOVATECH_INFO.pricing;
+            }
+
+            // Support / contact
+            if (/\b(contact|reach|phone|email|call|address|office|location|support|help desk|get in touch)\b/.test(t)) {
+                return `Here\'s how you can reach us:\n\n\u{1F4E7} Email: ${NOVATECH_INFO.email}\n\u{1F4DE} Phone: ${NOVATECH_INFO.phone}\n\u{1F4CD} Address: ${NOVATECH_INFO.headquarters}\n\u{1F552} Hours: ${NOVATECH_INFO.hours}\n\nYou can also explore more right here on our website!`;
+            }
+
+            // Careers / jobs
+            if (/\b(career|job|hiring|position|role|work|join|team|apply)\b/.test(t)) {
+                return 'NovaTech is always looking for talented individuals to join our team! We have openings across engineering, design, sales, and support. Visit the Careers section of our website or email careers@novatech.io to learn more about current opportunities.';
+            }
+
+            // Clients / customers
+            if (/\b(client|customer|who uses|case study|testimonial|result)\b/.test(t)) {
+                return `We serve ${NOVATECH_INFO.clients}, from Fortune 500 companies to innovative startups. Our clients consistently report reduced costs, faster time-to-market, and improved customer satisfaction. You can read testimonials from our clients on our website!`;
+            }
+
+            // Goodbye
+            if (/\b(bye|goodbye|see you|talk later|cya)\b/.test(t)) {
+                return 'It was great chatting with you! \u{1F44B} Feel free to come back anytime if you have more questions about NovaTech. Have a wonderful day!';
+            }
+
+            // Default / didn't understand
+            return `I\'m happy to help you learn about NovaTech! Here are some things I can tell you about:\n\n\u{1F4A1} Our products and features\n\u{20AC} Pricing information\n\u{1F3ED} About NovaTech\n\u{1F4DE} Contact and support\n\u{1F465} Client success stories\n\nJust ask me anything!`;
+        }
+
+        let conversationHistory = [];
+        let useLocalFallback = false;
+
+        function addMessage(text, isUser) {
+            const div = document.createElement('div');
+            div.className = `message ${isUser ? 'user' : 'bot'}`;
+            div.textContent = text;
+            messagesEl.appendChild(div);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function showTyping() {
+            const div = document.createElement('div');
+            div.className = 'message bot';
+            div.id = 'typingIndicator';
+            div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+            messagesEl.appendChild(div);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function hideTyping() {
+            const el = document.getElementById('typingIndicator');
+            if (el) el.remove();
+        }
+
+        function isQuotaError(data) {
+            const msg = JSON.stringify(data).toLowerCase();
+            return msg.includes('quota exceeded') || msg.includes('rate limit') || msg.includes('resource exhausted');
+        }
+
+        async function tryGeminiAPI(modelIndex) {
+            if (modelIndex >= GEMINI_MODELS.length) return null;
+            const model = GEMINI_MODELS[modelIndex];
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+
+            const body = {
+                systemInstruction: {
+                    parts: [{ text: SYSTEM_PROMPT }]
+                },
+                contents: conversationHistory,
+                generationConfig: {
+                    temperature: 0.7,
+                    topP: 0.9,
+                    maxOutputTokens: 512,
+                },
+                safetySettings: [
+                    { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+                    { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+                    { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+                    { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+                ]
+            };
+
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                if (isQuotaError(data)) {
+                    // Try next model
+                    return await tryGeminiAPI(modelIndex + 1);
+                }
+                throw new Error(data?.error?.message || `HTTP ${res.status}`);
+            }
+
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (reply) {
+                return reply;
+            }
+            return null;
+        }
+
+        async function sendMessage() {
+            const text = inputEl.value.trim();
+            if (!text) return;
+            inputEl.value = '';
+            sendBtn.disabled = true;
+            addMessage(text, true);
+            conversationHistory.push({ role: 'user', parts: [{ text }] });
+            showTyping();
+
+            try {
+                let reply;
+
+                if (useLocalFallback) {
+                    // Simulate a short delay so the typing indicator shows
+                    await new Promise(r => setTimeout(r, 400 + Math.random() * 600));
+                    hideTyping();
+                    reply = getFallbackResponse(text);
+                } else {
+                    reply = await tryGeminiAPI(0);
+                    hideTyping();
+
+                    if (!reply) {
+                        // All models exhausted quota — switch to local mode permanently
+                        useLocalFallback = true;
+                        addMessage('I\'m currently experiencing high demand on my AI servers, so I\'ll be answering from my local knowledge base from now on! I still know everything about NovaTech. \u{1F916}', false);
+                        reply = getFallbackResponse(text);
+                    }
+                }
+
+                addMessage(reply, false);
+                conversationHistory.push({ role: 'model', parts: [{ text: reply }] });
+
+                // Trim conversation if too long
+                if (conversationHistory.length > 40) {
+                    conversationHistory = conversationHistory.slice(-30);
+                }
+            } catch (err) {
+                hideTyping();
+                // If we haven't tried fallback yet, switch to local mode permanently
+                if (!useLocalFallback) {
+                    useLocalFallback = true;
+                    const fallbackReply = getFallbackResponse(text);
+                    addMessage('I\'m currently experiencing high demand on my AI servers — switching to local mode! I still know everything about NovaTech. \u{1F916}\n\n' + fallbackReply, false);
+                    conversationHistory.push({ role: 'model', parts: [{ text: fallbackReply }] });
+                } else {
+                    addMessage('I\'m sorry, I encountered an error. Please try again.', false);
+                }
+            } finally {
+                sendBtn.disabled = false;
+                inputEl.focus();
+            }
+        }
+
+        // Chatbot event listeners
+        toggle.addEventListener('click', () => {
+            const isOpen = panel.classList.contains('open');
+            panel.classList.toggle('open');
+            toggle.classList.toggle('open');
+            if (!isOpen) inputEl.focus();
+        });
+
+        closeBtn.addEventListener('click', () => {
+            panel.classList.remove('open');
+            toggle.classList.remove('open');
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ===== SCROLL REVEAL ANIMATIONS =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.feature-card, .testimonial-card, .about-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Trigger check for already visible
+        setTimeout(() => {
+            document.querySelectorAll('.feature-card, .testimonial-card, .about-card').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            });
+        }, 200);
+    </script>
+</body>
+</html>
